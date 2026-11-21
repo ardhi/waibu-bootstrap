@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-22
+
+- [2.15.0] `video` widget can now have title & mask
+- [2.15.0] `img` widget can now have title & mask
+- [2.15.0] Bug fix in `form-plaintext` widget
+
 ## 2026-11-20
 
 - [2.14.0] Add `media` widget

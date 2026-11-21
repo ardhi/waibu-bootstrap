@@ -30,6 +30,11 @@ async function formPlaintext () {
       const { escape } = this.app.waibu
       this.params.attr.disabled = true
       this.params.attr.background = 'color:secondary opacity:10'
+      this.params.attr.style = this.params.attr.style ?? {}
+      if (this.params.attr.rows) {
+        this.params.attr.style.height = `${(parseInt(this.params.attr.rows) + 1) * 1.5}em`
+        this.params.attr.style.overflow = 'auto'
+      }
       const { name } = this.params.attr
       if (this.params.attr.labelFloating) this.params.attr.class.push('border', 'rounded')
       if (!isEmpty(name) && isEmpty(this.params.attr.value)) {

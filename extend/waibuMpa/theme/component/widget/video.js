@@ -1,5 +1,15 @@
 import path from 'path'
 
+export async function mask () {
+  const style = 'top:0; left: 0; z-index:100; background-color:rgba(0,0,0,0.25); width:100%; height:100%; position:absolute;'
+  let title = ''
+  if (this.params.attr.titleDate) title += `<c:div text="color:light" margin="bottom-2" content="${this.params.attr.titleDate}" style="font-size:smaller" />`
+  if (this.params.attr.title) title += `<c:heading text="color:light" type="${this.params.attr.titleType ?? '5'}" margin="all-0">${this.params.attr.title} ${this.params.attr.titleIconEnd ? `<c:icon name="${this.params.attr.titleIconEnd}" />` : ''}</c:heading>`
+  const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
+  const sentence = `<c:div padding="all-4" flex="align-items:${this.params.attr.titleAlignItems ?? 'end'}" style="${style}" ${elClass}><c:div>${title}</c:div></c:div>`
+  this.params.html += await this.component.buildSentence(sentence)
+}
+
 async function handleOlv (isOlv) {
   const { isString } = this.app.lib._
   const { fs } = this.app.lib
@@ -30,19 +40,18 @@ async function handleOlv (isOlv) {
       return await wbs.openModal(id, body) 
     }}`
   }
-  if (this.params.attr.noControls || this.params.attr.popupSrc) this.params.html += '<div style="position:absolute; top:0; left: 0; z-index:100; height:100%; width:100%"></div>'
+  if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return
+  await mask.call(this)
 }
 
 export async function buildVideo () {
   const { importPkg } = this.app.bajo
   const mime = await importPkg('waibu:mime')
-  const cls = 'ratio'
-
-  this.selector = `div[class^='${cls}']`
-  this.component.normalizeAttr(this.params, { tag: 'div', cls })
+  this.component.normalizeAttr(this.params, { tag: 'div' })
   const { isString } = this.app.lib._
-  const ratio = this.params.attr.ratio || '16x9'
-  this.params.attr.class.push(`${cls}-${ratio}`)
+  this.params.attr.class.push('h-100')
+  const ratio = this.params.attr.ratio ? `ratio ratio-${this.params.attr.ratio}` : ''
+  this.params.attr.class.push(ratio)
   const ext = path.extname(this.params.attr.src).toLowerCase()
   if (ext === '.olv' || this.params.attr.olv) return await handleOlv.call(this, ext === '.olv')
   const mimeType = this.params.attr.mimeType ?? mime.getType(this.params.attr.src)
@@ -62,6 +71,8 @@ export async function buildVideo () {
       return await wbs.openModal(id, body) 
     }}`
   }
+  if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return
+  await mask.call(this)
 }
 
 async function video () {

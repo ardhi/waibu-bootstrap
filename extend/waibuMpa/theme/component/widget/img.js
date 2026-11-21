@@ -1,3 +1,5 @@
+import { mask } from './video.js'
+
 export async function buildImg () {
   const { isString } = this.app.lib._
   const cls = 'img'
@@ -5,6 +7,7 @@ export async function buildImg () {
   this.component.normalizeAttr(this.params, { tag: 'img' })
   if (this.params.attr.responsive) this.params.attr.class.push(`${cls}-fluid`)
   if (this.params.attr.thumbnail) this.params.attr.class.push(`${cls}-thumbnail`)
+  if (this.params.attr.elClass) this.params.attr.class.push(this.params.attr.elClass)
   if (this.params.attr.holder) {
     if (!this.params.attr.holder.includes('?')) this.params.attr.holder += '?theme=industrial'
     this.params.attr.dataSrc = `holder.js/${this.params.attr.holder}`
@@ -20,6 +23,15 @@ export async function buildImg () {
       return await wbs.openModal(id, body) 
     }}`
   }
+  let ratio = ''
+  if (this.params.attr.ratio) {
+    ratio = `ratio ratio-${this.params.attr.ratio}`
+    this.params.attr.style.objectFit = 'cover'
+  }
+  this.params.prepend = '<div style="height:100%;" ' +
+    `class="${this.params.attr.elClass || ''} ${ratio}">`
+  const cover = this.params.attr.title ? (await mask.call(this)) : ''
+  this.params.append = `${cover}</div>`
 }
 
 async function img () {

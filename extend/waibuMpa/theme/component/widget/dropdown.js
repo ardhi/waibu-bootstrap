@@ -60,6 +60,7 @@ export async function buildMenu (params = {}) { // scope: component
     },
     html: menuHtml
   }
+  if (params.attr.menuStretch) args.attr.class.push('w-100')
   if (params.attr.id) args.attr.id = params.attr.id + '-menu'
   return await this.buildTag(args)
 }

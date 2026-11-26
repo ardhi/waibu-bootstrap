@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-26
+
+- [2.16.0] Add `menu-stretch` support for `dropdown` widget
+
 ## 2026-11-22
 
 - [2.15.0] `video` widget can now have title & mask

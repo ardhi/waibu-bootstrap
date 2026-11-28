@@ -6,7 +6,8 @@ async function card () {
       super(options)
       this.selector = '.' + cls
       this.component.normalizeAttr(this.params, { tag: 'div', cls })
-      if (this.params.attr.noBorder) this.params.attr.border = 'none'
+      this.params.attr.border = this.params.attr.border ?? true
+      if (this.params.attr.noBorder) delete this.params.attr.border
     }
 
     build = async () => {

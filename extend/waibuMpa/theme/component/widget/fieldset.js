@@ -14,7 +14,7 @@ async function fieldset () {
       if (group.grid) this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
       if (group.card) {
         group.card.border = true
-        if (!group.card.margin) group.card.margin = 'bottom-4'
+        if (!group.card.margin) group.card.margin = 'bottom-2'
         let sentence = `
           <c:card-header tag="h6" content="${this.params.attr.legend}" />
           <c:card-body>${this.params.html}</c:card-body>

@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-28
+
+- [2.17.0] Update on default layouts
+
 ## 2026-11-26
 
 - [2.16.0] Add `menu-stretch` support for `dropdown` widget

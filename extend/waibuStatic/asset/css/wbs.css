@@ -54,3 +54,10 @@
 .carousel-control-prev, .carousel-control-next {
   bottom: 50px !important;
 }
+
+/* Target mobile screens only (below Bootstrap's 'md' breakpoint) */
+@media (max-width: 767.98px) {
+  .dropdown-menu.show {
+    width: 100% !important;
+  }
+}

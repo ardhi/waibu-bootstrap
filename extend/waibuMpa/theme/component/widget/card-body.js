@@ -6,6 +6,7 @@ async function cardBody () {
       super(options)
       this.selector = '.' + cls
       this.component.normalizeAttr(this.params, { tag: 'div', cls })
+      this.params.attr.padding = this.params.attr.padding ?? 'all-2 all-4-md'
     }
   }
 }

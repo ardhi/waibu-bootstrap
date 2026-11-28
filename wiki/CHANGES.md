@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-11-29
+
+- [2.18.0] Update `card*` widgets to have default attributes
+- [2.18.0] Update `fieldset` widgets to have default attributes
+- [2.18.0] Update `grid-row` widgets to have default attributes
+- [2.18.0] Bug fix in `form-plaintext` widget
+- [2.18.0] Add behaviour for `table` widget responsive handling through custom code in `wbs.js`
+
 ## 2026-11-28
 
 - [2.17.0] Update on default layouts

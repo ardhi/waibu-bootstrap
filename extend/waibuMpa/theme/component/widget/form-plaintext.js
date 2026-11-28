@@ -31,9 +31,11 @@ async function formPlaintext () {
       this.params.attr.disabled = true
       this.params.attr.background = 'color:secondary opacity:10'
       this.params.attr.style = this.params.attr.style ?? {}
+      this.params.attr.text = this.params.attr.text ?? 'nowrap truncate'
       if (this.params.attr.rows) {
         this.params.attr.style.height = `${(parseInt(this.params.attr.rows) + 1) * 1.5}em`
         this.params.attr.style.overflow = 'auto'
+        if (this.params.attr.text === 'nowrap truncate') this.params.attr.text = false
       }
       const { name } = this.params.attr
       if (this.params.attr.labelFloating) this.params.attr.class.push('border', 'rounded')

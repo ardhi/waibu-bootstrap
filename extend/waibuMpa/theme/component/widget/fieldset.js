@@ -17,11 +17,11 @@ async function fieldset () {
         if (!group.card.margin) group.card.margin = 'bottom-2'
         let sentence = `
           <c:card-header tag="h6" content="${this.params.attr.legend}" />
-          <c:card-body>${this.params.html}</c:card-body>
+          <c:card-body padding="all-2 all-4-md">${this.params.html}</c:card-body>
         `
         if (!this.params.attr.legend) {
           sentence = `
-            <c:card-body>${this.params.html}</c:card-body>
+            <c:card-body padding="all-2 all-4-md">${this.params.html}</c:card-body>
           `
         }
         const html = await this.component.buildSentence(sentence)

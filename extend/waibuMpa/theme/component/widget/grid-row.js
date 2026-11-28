@@ -12,6 +12,8 @@ async function gridRow () {
       super(options)
       this.selector = '.' + cls
       this.component.normalizeAttr(this.params, { tag: 'div', cls })
+      this.params.attr.gutter = this.params.attr.gutter || '2'
+      if (this.params.attr.noGutter) delete this.params.attr.gutter
       const item = col[this.params.attr.col]
       if (item) this.params.attr.class.push(`row-cols${item}`)
     }

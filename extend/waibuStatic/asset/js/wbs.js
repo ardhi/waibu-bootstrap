@@ -12,6 +12,20 @@ class Wbs {
       const toastList = [...toastElList].map(toastEl => new this.engine.Toast(toastEl))
       toastList.forEach(toast => toast.show())
     })
+    this.resizeResponsiveTable()
+  }
+
+  resizeResponsiveTable () {
+    const tables = document.querySelectorAll('table.table')
+    function updateTableSize (table, query) {
+      table.classList.toggle('table-sm', query.matches)
+    }
+    tables.forEach(table => {
+      if (table.classList.contains('table-sm')) return
+      const q = window.matchMedia('(max-width: 767.98px)')
+      updateTableSize(table, q)
+      q.addEventListener('change', event => updateTableSize(table, event))
+    })
   }
 
   getInstance (type, id) {

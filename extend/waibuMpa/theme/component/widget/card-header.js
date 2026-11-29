@@ -8,7 +8,7 @@ export async function handler (cls, params = {}) {
   const tag = isString(this.params.attr.tag) && headings.includes(this.params.attr.tag) ? this.params.attr.tag : 'div'
   this.component.normalizeAttr(this.params, { tag, cls })
   const tabs = $(`<div>${this.params.html}</div>`).find('.nav-tabs')
-  this.params.attr.padding = this.params.attr.padding ?? 'all-2 all-4-md'
+  this.params.attr.padding = this.params.attr.padding ?? 'all-2 all-4-md y-3 y-3-md'
   if (tabs.length > 0) this.params.html = tabs.addClass('card-header-tabs').parent().prop('outerHTML')
 }
 

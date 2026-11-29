@@ -27,7 +27,7 @@ async function list () {
               })
               $(this).addClass(color).removeAttr('child-color')
             }
-            if ($(this).find('.badge').length > 0) $(this).addClass('d-flex justify-content-between align-items-center')
+            if (!me.params.attr.noBadge) if ($(this).find('.badge').length > 0) $(this).addClass('d-flex justify-content-between align-items-center')
             $(this).find('label.form-check-label').addClass('stretched-link ms-1')
           }).parent().html()
           this.params.attr.class.push(parseVariant.call(this, {

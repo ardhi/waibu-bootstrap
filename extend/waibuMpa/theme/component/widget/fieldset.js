@@ -3,15 +3,16 @@ async function fieldset () {
     constructor (options) {
       super(options)
       this.component.normalizeAttr(this.params, { tag: 'fieldset' })
-      if (!this.params.attr.legendType) this.params.attr.legendType = '5'
+      this.params.attr.legendType = this.params.attr.legendType ?? '6'
+      this.params.attr.margin = this.params.attr.margin ?? 'bottom-4'
     }
 
     build = async () => {
       const { omit } = this.app.lib._
       const { groupAttrs } = this.app.waibuMpa
       const group = groupAttrs(this.params.attr, ['grid', 'legend', 'card'])
-      if (group.grid && !this.params.attr.card && !group.grid.margin) group.grid.margin = 'bottom-3'
-      if (group.grid) this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
+      group.grid = group.grid ?? {}
+      this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
       if (group.card) {
         group.card.border = true
         if (!group.card.margin) group.card.margin = 'bottom-2'
@@ -27,6 +28,7 @@ async function fieldset () {
         const html = await this.component.buildSentence(sentence)
         this.params.html = await this.component.buildTag({ tag: 'card', attr: group.card, html })
       } else {
+        group.legend.margin = group.legend.margin ?? 'start-3'
         const legend = this.params.attr.legend ? (await this.component.buildTag({ tag: 'heading', attr: group.legend, html: group._.legend })) : ''
         this.params.html = `${legend}\n${this.params.html}`
       }

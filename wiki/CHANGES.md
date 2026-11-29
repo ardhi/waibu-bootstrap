@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- [2.18.1] Minor updates on `list`, `card-header`, `fieldset` & `form` widgets
 - [2.18.0] Update `card*` widgets to have default attributes
 - [2.18.0] Update `fieldset` widgets to have default attributes
 - [2.18.0] Update `grid-row` widgets to have default attributes

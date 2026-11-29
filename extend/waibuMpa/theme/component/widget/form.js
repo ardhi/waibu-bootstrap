@@ -19,9 +19,10 @@ async function form () {
         this.params.html = `${referer}\n${this.params.html}`
       }
       const group = groupAttrs(this.params.attr, ['grid'])
+      group.grid = group.grid ?? {}
       this.params.attr = group._
-      if (group.grid) this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
-      if (this.params.attr.button === true) this.params.attr.button = 'reset:reset-link submit:submit-primary'
+      this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
+      if (this.params.attr.button === true) this.params.attr.button = 'reset:reset-secondary submit:submit-primary'
       if (this.params.attr.button) {
         const rBtns = []
         const lBtns = []
@@ -35,10 +36,10 @@ async function form () {
           rBtns.push(await this.component.buildTag({ tag: 'btn', attr, html }))
         }
         if (this.params.attr.resetValidation && this.component.locals.error) {
-          const attr = { href: '#', size: 'sm', 'x-data': true, '@click': 'wbs.invalidateForm', icon: 'remove', color: 'link' }
+          const attr = { href: '#', 'x-data': true, '@click': 'wbs.invalidateForm', icon: 'remove', color: 'link' }
           lBtns.push(await this.component.buildTag({ tag: 'btn', attr, html: this.component.req.t('Clear') }))
         }
-        this.params.html += `<div class="d-flex justify-content-between my-3 ms-1 me-3"><div>${lBtns.join('\n')}</div><div>${rBtns.join('\n')}</div></div>`
+        this.params.html += `<div class="d-flex justify-content-between my-4 ms-2 me-3"><div>${lBtns.join('\n')}</div><div>${rBtns.join('\n')}</div></div>`
       }
       this.params.attr = omit(this.params.attr, ['button', 'referer', 'resetValidation'])
     }

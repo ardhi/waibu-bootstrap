@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-30
+
+- [2.19.0] `<c:nav-dropdown-language />` now by default displays its flag
+- [2.19.0] Bug fix in `<c:video />` widget
+- [2.19.0] Bug fix in `display` attributes
+
 ## 2026-11-29
 
 - [2.18.1] Minor updates on `list`, `card-header`, `fieldset` & `form` widgets

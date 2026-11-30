@@ -26,18 +26,19 @@ async function handleOlv (isOlv) {
     source = content.trim()
   }
   const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
-  const attr = 'allowfullscreen referrerpolicy="strict-origin-when-cross-origin" ' +
-    `allow="accelerometer; ${autoPlay ? 'autoplay;' : ''} clipboard-write; encrypted-media; gyroscope; picture-in-picture"`
+  let attr = 'allowfullscreen referrerpolicy="strict-origin-when-cross-origin" ' +
+    `allow="accelerometer; ${autoPlay ? 'autoplay;' : ''} clipboard-write; encrypted-media; gyroscope; picture-in-picture" `
+  if (this.params.attr.popup) attr += ' style="min-height:600px; width:100%;"'
   this.params.html = `<iframe ${elClass} src="${source}" frameborder="0" ${attr}></iframe>`
   if (this.params.attr.popupSrc) {
     let src = isString(this.params.attr.popupSrc) ? this.params.attr.popupSrc : source
     if (src.includes('youtube') && popupAutoPlay) src += '?autoplay=1'
     this.params.attr.role = 'button'
     this.params.attr['@click'] = 'await click()'
-    this.params.attr['x-data'] = `{ async click () { 
+    this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video ${popupAutoPlay ? 'auto-play' : ''} olv src=\\'${src}\\' dim=\\'height:100 width:100\\' /></c:modal>'
-      return await wbs.openModal(id, body) 
+      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video popup ${popupAutoPlay ? 'auto-play' : ''} olv src=\\'${src}\\' dim=\\'height:100 width:100\\' /></c:modal>'
+      return await wbs.openModal(id, body)
     }}`
   }
   if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return
@@ -65,10 +66,10 @@ export async function buildVideo () {
     const mimePopup = this.params.attr.popupMimeType ?? mime.getType(src)
     this.params.attr.role = 'button'
     this.params.attr['@click'] = 'await click()'
-    this.params.attr['x-data'] = `{ async click () { 
+    this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video ${this.params.attr.popupAutoPlay ? 'auto-play' : ''} src=\\'${src}\\' mime-type=\\'${mimePopup}\\' dim=\\'height:100 width:100\\' /></c:modal>'
-      return await wbs.openModal(id, body) 
+      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video popup ${this.params.attr.popupAutoPlay ? 'auto-play' : ''} src=\\'${src}\\' mime-type=\\'${mimePopup}\\' dim=\\'height:100 width:100\\' /></c:modal>'
+      return await wbs.openModal(id, body)
     }}`
   }
   if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return

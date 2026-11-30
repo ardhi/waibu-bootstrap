@@ -1,5 +1,10 @@
 async function navDropdownLanguage () {
   return class NavDropdownLanguage extends this.app.baseClass.MpaWidget {
+    static css = [
+      ...super.css,
+      'waibuExtra.virtual:/flag-icons/css/flag-icons.min.css'
+    ]
+
     build = async () => {
       const { camelCase, cloneDeep, omit } = this.app.lib._
       const { supported } = this.app.bajo.config.intl
@@ -7,7 +12,12 @@ async function navDropdownLanguage () {
       const attr = cloneDeep(this.params.attr)
       this.params.attr = omit(this.params.attr, ['text'])
       attr.dropdown = true
-      attr.content = lang.toUpperCase()
+      attr.content = this.component.req.t(camelCase(`lang ${lang}`)).toUpperCase()
+      if (!this.params.attr.noFlag) {
+        let [main, flag] = lang.split('-')
+        if (!flag) flag = main
+        attr.content = `<span class="fi fi-${flag.toLowerCase()}"></span>`
+      }
       const html = []
       for (const s of supported) {
         html.push(await this.component.buildTag({

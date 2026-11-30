@@ -11,9 +11,12 @@ function display ({ key, params }) {
         case 'type': {
           const [core, bp] = value.split('-')
           let v = []
-          if (breakpoints.includes(bp)) v.push(bp)
-          if (displays.includes(core)) v.push(core)
-          else v = []
+          if (['inline-block', 'table-row', 'table-cell'].includes(value)) v = [value]
+          else {
+            if (breakpoints.includes(bp)) v.push(bp)
+            if (displays.includes(core)) v.push(core)
+            else v = []
+          }
           if (!isEmpty(v)) {
             if (attrs.includes('print')) v.unshift('print')
             v.unshift('d')

@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-02
+
+- [2.20.0] Add support for setting widget attributes default value via config
+- [2.20.0] Add `custom-attributes` registration entry
+- [2.20.0] Refactor `video.js` & `img.js`
+- [2.20.0] Add new `video-popup` & `img-popup` widgets
+
 ## 2026-11-30
 
 - [2.19.0] `<c:nav-dropdown-language />` now by default displays its flag

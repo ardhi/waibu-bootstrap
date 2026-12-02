@@ -21,6 +21,17 @@ async function factory (pkgName) {
         },
         siteSetting: {
           toastAutohideDelayDur: '5s'
+        },
+        widget: {
+          cardHeader: {
+            padding: 'all-2 all-4-md y-3-md'
+          },
+          cardBody: {
+            padding: 'all-2 all-4-md y-3-md'
+          },
+          cardFooter: {
+            padding: 'all-2 all-4-md y-3-md'
+          }
         }
       }
     }

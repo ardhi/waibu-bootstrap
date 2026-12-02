@@ -1,7 +1,6 @@
 import { mask } from './video.js'
 
 export async function buildImg () {
-  const { isString } = this.app.lib._
   const cls = 'img'
   this.selector = `img[class^='${cls}']`
   this.component.normalizeAttr(this.params, { tag: 'img' })
@@ -13,20 +12,20 @@ export async function buildImg () {
     this.params.attr.dataSrc = `holder.js/${this.params.attr.holder}`
   }
   delete this.params.attr.holder
-  if (this.params.attr.popupSrc) {
-    const popupSrc = isString(this.params.attr.popupSrc) ? this.params.attr.popupSrc : this.params.attr.src
-    this.params.attr.role = 'button'
-    this.params.attr['@click'] = 'await click()'
-    this.params.attr['x-data'] = `{ async click () { 
-      const id = wmpa.randomId()
-      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:img responsive src=\\'${popupSrc}\\' dim=\\'height:100 width:100\\' /></c:modal>'
-      return await wbs.openModal(id, body) 
-    }}`
-  }
   let ratio = ''
   if (this.params.attr.ratio) {
     ratio = `ratio ratio-${this.params.attr.ratio}`
     this.params.attr.style.objectFit = 'cover'
+  }
+  if (this.params.attr.popup || this.params.attr.popupSrc) {
+    const src = this.params.attr.popupSrc ?? this.params.attr.src
+    this.params.attr.role = 'button'
+    this.params.attr['@click'] = 'await click()'
+    this.params.attr['x-data'] = `{ async click () {
+      const id = wmpa.randomId()
+      const body = '<c:modal scroll size=lg id=' + id + '><c:img-popup responsive src=\\'${src}\\' ${ratio === '' ? '' : ('ratio=\\' + this.params.attr.ratio + '\\')} /></c:modal>'
+      return await wbs.openModal(id, body)
+    }}`
   }
   this.params.prepend = '<div style="height:100%;" ' +
     `class="${this.params.attr.elClass || ''} ${ratio}">`

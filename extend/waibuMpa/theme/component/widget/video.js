@@ -1,79 +1,90 @@
 import path from 'path'
 
 export async function mask () {
-  const style = 'top:0; left: 0; z-index:100; background-color:rgba(0,0,0,0.25); width:100%; height:100%; position:absolute;'
+  if (this.params.attr.noMask) return
+  const opacity = '0.25'
+  const style = `top:0; left: 0; z-index:100; background-color:rgba(0,0,0,${opacity}); width:100%; height:100%; position:absolute;`
   let title = ''
   if (this.params.attr.titleDate) title += `<c:div text="color:light" margin="bottom-2" content="${this.params.attr.titleDate}" style="font-size:smaller" />`
   if (this.params.attr.title) title += `<c:heading text="color:light" type="${this.params.attr.titleType ?? '5'}" margin="all-0">${this.params.attr.title} ${this.params.attr.titleIconEnd ? `<c:icon name="${this.params.attr.titleIconEnd}" />` : ''}</c:heading>`
   const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
-  const sentence = `<c:div padding="all-4" flex="align-items:${this.params.attr.titleAlignItems ?? 'end'}" style="${style}" ${elClass}><c:div>${title}</c:div></c:div>`
+  const sentence = `<c:div rounded padding="all-4" flex="align-items:${this.params.attr.titleAlignItems ?? 'end'}" style="${style}" ${elClass}><c:div>${title}</c:div></c:div>`
   this.params.html += await this.component.buildSentence(sentence)
 }
 
-async function handleOlv (isOlv) {
-  const { isString } = this.app.lib._
-  const { fs } = this.app.lib
+export function extractOlv (src) {
   const { pascalCase } = this.app.lib.aneka
+  const { fs } = this.app.lib
+  const root = `${this.app.getPluginDataDir('dobo')}/attachment`
+  const parts = src.replace('/db/attachment/', '').split('/')
+  const model = pascalCase(parts.shift())
+  const file = path.join(root, model, parts.join('/'))
+  const contents = fs.readFileSync(file, 'utf-8').trim().split('\n').map(line => line.trim())
+  return contents.map(line => {
+    let [src, title, author, description] = line.split('|')
+    src = src.split('?')[0].split('#')[0]
+    title = title ?? path.basename(src)
+    return { src, title, author, description }
+  })
+}
+
+async function handleOlv () {
+  const olvs = extractOlv.call(this, this.params.attr.src)
+  if (olvs.length > 1) {
+    this.params.html = await this.component.buildSentence('<c:div flex="justify-content:center align-items:center"><c:icon style="font-size:5rem" name="images" /></c:div>')
+    return
+  }
+  this.params.attr.title = this.params.attr.title ?? olvs[0].title
+  await handleIframe.call(this, olvs[0].src)
+}
+
+async function handleIframe (source) {
   const autoPlay = this.params.attr.autoPlay
-  const popupAutoPlay = this.params.attr.popupAutoPlay
-  let source = this.params.attr.src
-  if (isOlv) {
-    const root = `${this.app.getPluginDataDir('dobo')}/attachment`
-    const parts = this.params.attr.src.replace('/db/attachment/', '').split('/')
-    const model = pascalCase(parts.shift())
-    const file = path.join(root, model, parts.join('/'))
-    const content = fs.readFileSync(file, 'utf-8')
-    source = content.trim()
-  }
+  const noControls = this.params.attr.noControls
+  const src = (source ?? this.params.attr.src) + `?autoplay=${autoPlay ? '1' : '0'}&controls=${noControls ? '0' : '1'}`
   const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
-  let attr = 'allowfullscreen referrerpolicy="strict-origin-when-cross-origin" ' +
+  const attr = `allowfullscreen referrerpolicy="strict-origin-when-cross-origin" ${noControls ? '' : 'controls'} ` +
     `allow="accelerometer; ${autoPlay ? 'autoplay;' : ''} clipboard-write; encrypted-media; gyroscope; picture-in-picture" `
-  if (this.params.attr.popup) attr += ' style="min-height:600px; width:100%;"'
-  this.params.html = `<iframe ${elClass} src="${source}" frameborder="0" ${attr}></iframe>`
-  if (this.params.attr.popupSrc) {
-    let src = isString(this.params.attr.popupSrc) ? this.params.attr.popupSrc : source
-    if (src.includes('youtube') && popupAutoPlay) src += '?autoplay=1'
-    this.params.attr.role = 'button'
-    this.params.attr['@click'] = 'await click()'
-    this.params.attr['x-data'] = `{ async click () {
-      const id = wmpa.randomId()
-      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video popup ${popupAutoPlay ? 'auto-play' : ''} olv src=\\'${src}\\' dim=\\'height:100 width:100\\' /></c:modal>'
-      return await wbs.openModal(id, body)
-    }}`
-  }
-  if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return
-  await mask.call(this)
+  this.params.html = `<iframe ${elClass} src="${src}" frameborder="0" ${attr} title="${this.params.attr.title}"></iframe>`
+}
+
+async function handleNative () {
+  const { importPkg } = this.app.bajo
+  const mime = await importPkg('waibu:mime')
+  this.params.attr.mimeType = this.params.attr.mimeType ?? mime.getType(this.params.attr.src)
+  const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
+  this.params.html = `<video ${elClass} ${this.params.attr.autoPlay ? 'autoplay' : ''} ${this.params.attr.noControls ? '' : 'controls'}>` +
+    `<source src="${this.params.attr.src}" type="${this.params.attr.mimeType}">` +
+    `${this.component.req.t('browserNotSupported')}</video>`
 }
 
 export async function buildVideo () {
-  const { importPkg } = this.app.bajo
-  const mime = await importPkg('waibu:mime')
+  const { pick } = this.app.lib._
   this.component.normalizeAttr(this.params, { tag: 'div' })
-  const { isString } = this.app.lib._
   this.params.attr.class.push('h-100')
   const ratio = this.params.attr.ratio ? `ratio ratio-${this.params.attr.ratio}` : ''
   this.params.attr.class.push(ratio)
   const ext = path.extname(this.params.attr.src).toLowerCase()
-  if (ext === '.olv' || this.params.attr.olv) return await handleOlv.call(this, ext === '.olv')
-  const mimeType = this.params.attr.mimeType ?? mime.getType(this.params.attr.src)
-  const autoPlay = this.params.attr.autoPlay
-  const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
-  this.params.html = `<video ${elClass} ${this.params.attr.noControls ? '' : 'controls'} ${autoPlay ? 'autoplay' : ''}>` +
-    `<source src="${this.params.attr.src}" type="${mimeType}">` +
-    `${this.component.req.t('browserNotSupported')}</video>`
-  if (this.params.attr.popupSrc) {
-    const src = isString(this.params.attr.popupSrc) ? this.params.attr.popupSrc : this.params.attr.src
-    const mimePopup = this.params.attr.popupMimeType ?? mime.getType(src)
+  if (ext === '.olv') {
+    await handleOlv.call(this)
+  } else if (this.params.attr.iframe) {
+    await handleIframe.call(this)
+  } else {
+    await handleNative.call(this)
+  }
+  if (this.params.attr.popup) {
     this.params.attr.role = 'button'
     this.params.attr['@click'] = 'await click()'
     this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal scroll size=\\'lg\\' id=\\'' + id + '\\'><c:video popup ${this.params.attr.popupAutoPlay ? 'auto-play' : ''} src=\\'${src}\\' mime-type=\\'${mimePopup}\\' dim=\\'height:100 width:100\\' /></c:modal>'
+      const body = '<c:modal scroll size=lg id=' + id + '><c:video-popup ratio=\\'${ratio}\\' ${ext === '.olv' ? 'iframe' : ''} ' +
+        '${this.params.attr.autoPlay ? 'auto-play' : ''} src=\\'${this.params.attr.src}\\' mime-type=\\'${this.params.attr.mimeType}\\' ' +
+        '/></c:modal>'
       return await wbs.openModal(id, body)
     }}`
   }
-  if (!(this.params.attr.noControls || this.params.attr.popupSrc)) return
-  await mask.call(this)
+  if (this.params.attr.popup || this.params.attr.title) await mask.call(this)
+  this.params.attr = pick(this.params.attr, ['class', 'style', 'id', '@click', 'x-data', 'role'])
 }
 
 async function video () {

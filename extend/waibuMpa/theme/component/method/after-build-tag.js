@@ -19,7 +19,7 @@ import tooltip from './after-build-tag/tooltip.js'
 import label from './after-build-tag/label.js'
 import gutter from './after-build-tag/gutter.js'
 
-const styles = [
+export const styles = [
   { key: 'visible' },
   { key: 'invisible' },
   { key: 'clear', val: 'clearfix' },
@@ -54,8 +54,8 @@ const styles = [
 ]
 
 async function afterBuildTag (tag, params) {
-  const { omit, isEmpty } = this.app.lib._
-  let excluded = []
+  const { isEmpty } = this.app.lib._
+  const excluded = []
   params.attr = params.attr ?? {}
   tag = tag ?? params.tag
   if (tag === 'any') tag = params.tag
@@ -92,24 +92,6 @@ async function afterBuildTag (tag, params) {
       if (k.startsWith(key)) excluded.push(k)
     }
   }
-  /*
-  for (const key in params.attr) {
-    for (const k of keys) {
-      if (key.includes(k)) excluded.push(key)
-    }
-  }
-  */
-  if (!['btn'].includes(tag)) excluded = excluded.filter(item => !['disabled'].includes(item))
-  params.attr = omit(params.attr, ['color', 'noDismiss', 'size', 'split', 'ordered',
-    'dir', 'menu', 'divider', 'header', 'autoClose', 'offset', 'group', 'toggleAll',
-    'showOnStart', 'autoPlay', 'fade', 'indicator', 'noNavigation', 'noTouch', 'alwaysOpen',
-    'toggle', 'toggleAll', 'divider', 'header', 'menuOnly', 'menuTag', 'scroll', 'grid',
-    'inline', 'reverse', 'datalist', 'unstyled', 'hover', 'horizontal', 'launch', 'icon',
-    'noKeyboard', 'centered', 'noFade', 'expandable', 'fill', 'open', 'dismiss', 'iconEnd',
-    'idLabel', 'side', 'col', 'break', 'order', 'gutter', 'dark', 'noBorder', 'noDivider',
-    'tooltipPlacement', 'popoverPlacement', 'menuScroll', 'content', 'badge', 'noLabel',
-    'description', 'wrapper', 'noWrapper', 'responsive', 'thumbnail', 'noLabel', 'ohref',
-    ...excluded])
 }
 
 export default afterBuildTag

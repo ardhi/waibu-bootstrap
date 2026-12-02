@@ -11,7 +11,7 @@ function border ({ tag, key, params }) {
   for (const attr of attrs) {
     const [item, val] = attr.split(':')
     if (item === 'side') hasSide = true
-    for (const value of uniq((val ?? '').split(','))) {
+    for (const value of uniq((val ?? '').split('-'))) {
       switch (item) {
         case 'side': if (sides.includes(val)) params.attr.class.push(`border${value === 'all' ? '' : ('-' + value)}`); break
         case 'width': params.attr.class.push(parseSimple.call(this, { cls: 'border', value, values: widths })); break

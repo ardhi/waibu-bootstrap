@@ -5,7 +5,7 @@ function dim ({ key, params }) {
   const attrs = this.app.waibu.attrToArray(params.attr[key])
   for (const attr of attrs) {
     const [item, val] = attr.split(':')
-    for (const value of uniq((val ?? '').split(','))) {
+    for (const value of uniq((val ?? '').split('-'))) {
       switch (item) {
         case 'height':
         case 'width': {

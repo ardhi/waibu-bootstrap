@@ -11,19 +11,20 @@ async function videoPopup () {
       if (ext === '.olv') {
         const olvs = extractOlv.call(this, this.params.attr.src)
         if (olvs.length === 1) {
-          sentence.push(`<c:modal-header><c:heading type="5">${olvs[0].title}</c:heading>${dismissBtn}</c:modal-header>`)
-          sentence.push(`<c:modal-body><c:video auto-play iframe title="${olvs[0].title}" ratio="${this.params.attr.ratio ?? ''}" `)
+          const title = olvs[0].title ?? this.params.attr.title ?? path.basename(this.params.attr.src.split('?')[0].split('#')[0])
+          sentence.push(`<c:modal-header><c:heading type="5">${title}</c:heading>${dismissBtn}</c:modal-header>`)
+          sentence.push(`<c:modal-body><c:video auto-play iframe ratio="${this.params.attr.ratio ?? ''}" `)
           sentence.push(`src="${olvs[0].src}" ${this.params.attr.autoPlay ? 'auto-play' : ''} /></c:modal-body>`)
         } else {
-          sentence.push(`<c:div x-data="{ tab: '${olvs[0].src}' }">`)
+          sentence.push(`<c:div x-data="{ tab: '${olvs[0].src}', tabChange: val => { console.log(val) } }" x-init="$watch('tab', tabChange)">`)
           sentence.push('<c:modal-header padding="bottom-0"><c:nav type="tabs">')
           for (const i in olvs) {
-            sentence.push(`<c:nav-item content="${olvs[i].title}" :class="{ 'active': tab === '${olvs[i].src}' }" @click="tab = '${olvs[i].src}'" />`)
+            const title = olvs[i].title ?? path.basename(olvs[i].src.split('?')[0].split('#')[0])
+            sentence.push(`<c:nav-item content="${title}" :class="{ 'active': tab === '${olvs[i].src}' }" @click="tab = '${olvs[i].src}'" />`)
           }
           sentence.push(`</c:nav>${dismissBtn}</c:modal-header><c:modal-body>`)
-          for (const olv of olvs) {
-            sentence.push(`<c:video x-show="tab === '${olv.src}'" auto-play iframe title="${olv.title}" ratio="${this.params.attr.ratio ?? ''}" src="${olv.src}" `)
-            sentence.push(`${this.params.attr.autoPlay ? 'auto-play' : ''} />`)
+          for (const i in olvs) {
+            sentence.push(`<c:video x-show="tab === '${olvs[i].src}'" iframe ratio="${this.params.attr.ratio ?? ''}" src="${olvs[i].src}" />`)
           }
           sentence.push('</c:modal-body></c:div>')
         }

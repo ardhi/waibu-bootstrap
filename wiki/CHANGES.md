@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-08
+
+- [2.20.1] Bug fix in many widgets
+
 ## 2026-12-02
 
 - [2.20.0] Add support for setting widget attributes default value via config

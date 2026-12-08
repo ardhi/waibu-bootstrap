@@ -2,13 +2,15 @@ import path from 'path'
 
 export async function mask () {
   if (this.params.attr.noMask) return
-  const opacity = '0.25'
-  const style = `top:0; left: 0; z-index:100; background-color:rgba(0,0,0,${opacity}); width:100%; height:100%; position:absolute;`
+  const style = 'top:0; left: 0; z-index:100; background-color:rgba(0,0,0,0.25); width:100%; height:100%; position:absolute;'
   let title = ''
   if (this.params.attr.titleDate) title += `<c:div text="color:light" margin="bottom-2" content="${this.params.attr.titleDate}" style="font-size:smaller" />`
   if (this.params.attr.title) title += `<c:heading text="color:light" type="${this.params.attr.titleType ?? '5'}" margin="all-0">${this.params.attr.title} ${this.params.attr.titleIconEnd ? `<c:icon name="${this.params.attr.titleIconEnd}" />` : ''}</c:heading>`
   const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
-  const sentence = `<c:div rounded padding="all-4" flex="align-items:${this.params.attr.titleAlignItems ?? 'end'}" style="${style}" ${elClass}><c:div>${title}</c:div></c:div>`
+  this.params.attr.titleAlignItems = this.params.attr.titleAlignItems ?? 'end'
+  this.params.attr.titlePadding = this.params.attr.titlePadding ?? 'all:4'
+  if (title !== '') title = `<c:div padding="${this.params.attr.titlePadding}" dim="width:100" style="background-color:rgba(0,0,0,0.5)">${title}</c:div>`
+  const sentence = `<c:div rounded flex="align-items:${this.params.attr.titleAlignItems ?? 'end'}" style="${style}" ${elClass}>${title}</c:div>`
   this.params.html += await this.component.buildSentence(sentence)
 }
 
@@ -16,21 +18,22 @@ export function extractOlv (src) {
   const { pascalCase } = this.app.lib.aneka
   const { fs } = this.app.lib
   const root = `${this.app.getPluginDataDir('dobo')}/attachment`
-  const parts = src.replace('/db/attachment/', '').split('/')
+  const parts = src.replace('/db/attachment/', '').split('/').map(p => decodeURI(p))
   const model = pascalCase(parts.shift())
   const file = path.join(root, model, parts.join('/'))
   const contents = fs.readFileSync(file, 'utf-8').trim().split('\n').map(line => line.trim())
   return contents.map(line => {
     let [src, title, author, description] = line.split('|')
     src = src.split('?')[0].split('#')[0]
-    title = title ?? path.basename(src)
     return { src, title, author, description }
   })
 }
 
 async function handleOlv () {
+  const { req } = this.component
   const olvs = extractOlv.call(this, this.params.attr.src)
   if (olvs.length > 1) {
+    this.params.attr.title = req.t('multiVideos%s', olvs.length)
     this.params.html = await this.component.buildSentence('<c:div flex="justify-content:center align-items:center"><c:icon style="font-size:5rem" name="images" /></c:div>')
     return
   }
@@ -71,20 +74,23 @@ export async function buildVideo () {
     await handleIframe.call(this)
   } else {
     await handleNative.call(this)
+    this.params.attr.autoPlay = true
   }
   if (this.params.attr.popup) {
     this.params.attr.role = 'button'
     this.params.attr['@click'] = 'await click()'
+    let title = ''
+    if (this.params.attr.title || this.params.attr.popupTitle) title = `title=\\'${this.params.attr.popupTitle ?? this.params.attr.title}\\'`
     this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal scroll size=lg id=' + id + '><c:video-popup ratio=\\'${ratio}\\' ${ext === '.olv' ? 'iframe' : ''} ' +
+      const body = '<c:modal fullscreen=md scroll size=lg id=' + id + '><c:video-popup ${title} ratio=\\'${ratio}\\' ${ext === '.olv' ? 'iframe' : ''} ' +
         '${this.params.attr.autoPlay ? 'auto-play' : ''} src=\\'${this.params.attr.src}\\' mime-type=\\'${this.params.attr.mimeType}\\' ' +
         '/></c:modal>'
       return await wbs.openModal(id, body)
     }}`
   }
   if (this.params.attr.popup || this.params.attr.title) await mask.call(this)
-  this.params.attr = pick(this.params.attr, ['class', 'style', 'id', '@click', 'x-data', 'role'])
+  this.params.attr = pick(this.params.attr, ['class', 'style', 'id', '@click', 'x-data', 'role', 'x-show'])
 }
 
 async function video () {

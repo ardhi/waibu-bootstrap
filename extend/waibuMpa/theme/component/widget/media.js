@@ -4,14 +4,40 @@ import path from 'path'
 
 async function media () {
   return class Media extends this.app.baseClass.MpaWidget {
-    build = async () => {
+    postProcess = async (src) => {
       const { importPkg } = this.app.bajo
       const mime = await importPkg('waibu:mime')
-      const src = (this.params.attr.src ?? '').split('?')[0].split('#')[0]
+      src = src ?? this.params.attr.src
       const mimeType = mime.getType(src) ?? ''
       const ext = path.extname(src).toLowerCase()
       if (ext === '.olv' || mimeType.startsWith('video/')) return await buildVideo.call(this)
       if (mimeType.startsWith('image/')) return await buildImg.call(this)
+      return 'invalid'
+    }
+
+    build = async () => {
+      const { fetchUrl } = this.app.bajoExtra
+      const { server } = this.app.waibu.config
+      const src = (this.params.attr.src ?? '').split('?')[0].split('#')[0]
+      const resp = await this.postProcess(src)
+      if (resp !== 'invalid') return resp
+      // can't detect media type, return not found image
+      if (src.startsWith('/db/')) {
+        const url = `http://${server.host}:${server.port}${this.params.attr.src}`
+        const opts = {
+          headers: {
+            Authorization: `Bearer ${this.component.req.user.apiKey}`
+          },
+          query: { meta: 'true' }
+        }
+        const resp = await fetchUrl(url, opts)
+        this.params.attr.src = resp.url ? decodeURI(resp.url) : this.params.attr.src.replaceAll('meta=true', '')
+        const ret = await this.postProcess()
+        if (ret === 'invalid') {
+          const sentence = `<c:img responsive src="${this.params.attr.src}" t:alt="notFound%s%s|media|" />`
+          this.params.html = await this.component.buildSentence(sentence)
+        }
+      }
     }
   }
 }

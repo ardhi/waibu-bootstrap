@@ -23,12 +23,12 @@ export async function buildImg () {
     this.params.attr['@click'] = 'await click()'
     this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal scroll size=lg id=' + id + '><c:img-popup responsive src=\\'${src}\\' ${ratio === '' ? '' : ('ratio=\\' + this.params.attr.ratio + '\\')} /></c:modal>'
+      const body = '<c:modal fullscreen=md scroll size=lg id=' + id + '><c:img-popup responsive src=\\'${src}\\' /></c:modal>'
       return await wbs.openModal(id, body)
     }}`
   }
   this.params.prepend = '<div style="height:100%;" ' +
-    `class="${this.params.attr.elClass || ''} ${ratio}">`
+    `class="d-flex justify-content-center align-items-center ${this.params.attr.elClass || ''} ${ratio}">`
   const cover = this.params.attr.title ? (await mask.call(this)) : ''
   this.params.append = `${cover}</div>`
 }

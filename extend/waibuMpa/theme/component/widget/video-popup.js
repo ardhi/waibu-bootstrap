@@ -16,7 +16,7 @@ async function videoPopup () {
           sentence.push(`<c:modal-body><c:video auto-play iframe ratio="${this.params.attr.ratio ?? ''}" `)
           sentence.push(`src="${olvs[0].src}" ${this.params.attr.autoPlay ? 'auto-play' : ''} /></c:modal-body>`)
         } else {
-          sentence.push(`<c:div x-data="{ tab: '${olvs[0].src}', tabChange: val => { console.log(val) } }" x-init="$watch('tab', tabChange)">`)
+          sentence.push(`<c:div x-data="{ tab: '${olvs[0].src}', tabChange: val => {} }" x-init="$watch('tab', tabChange)">`)
           sentence.push('<c:modal-header padding="bottom-0"><c:nav type="tabs">')
           for (const i in olvs) {
             const title = olvs[i].title ?? path.basename(olvs[i].src.split('?')[0].split('#')[0])
@@ -24,7 +24,7 @@ async function videoPopup () {
           }
           sentence.push(`</c:nav>${dismissBtn}</c:modal-header><c:modal-body>`)
           for (const i in olvs) {
-            sentence.push(`<c:video x-show="tab === '${olvs[i].src}'" iframe ratio="${this.params.attr.ratio ?? ''}" src="${olvs[i].src}" />`)
+            sentence.push(`<c:video x-show="tab === '${olvs[i].src}'" ${this.params.attr.autoPlay ? 'auto-play' : ''} iframe ratio="${this.params.attr.ratio ?? ''}" src="${olvs[i].src}" />`)
           }
           sentence.push('</c:modal-body></c:div>')
         }

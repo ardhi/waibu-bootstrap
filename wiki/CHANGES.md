@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-09
+
+- [2.20.2] Bug fix in `video-popup` widget
+
 ## 2026-12-08
 
 - [2.20.1] Bug fix in many widgets

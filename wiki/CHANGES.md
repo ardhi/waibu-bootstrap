@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-12
+
+- [2.20.4] Bug fix in `fieldset` widget
+- [2.20.4] Bug fix in `form` widget
+
 ## 2026-12-11
 
 - [2.20.3] Bug fix in `fieldset` widget

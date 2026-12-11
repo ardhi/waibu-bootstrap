@@ -31,6 +31,9 @@ async function factory (pkgName) {
           },
           cardFooter: {
             padding: 'all-2 all-4-md y-3-md'
+          },
+          fieldset: {
+            margin: 'bottom:2 bottom:3-md bottom:4-lg'
           }
         }
       }

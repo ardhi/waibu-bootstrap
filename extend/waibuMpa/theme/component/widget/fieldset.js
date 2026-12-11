@@ -7,11 +7,13 @@ async function fieldset () {
     }
 
     build = async () => {
+      const { req } = this.component
       const { omit } = this.app.lib._
       const { groupAttrs } = this.app.waibuMpa
       const group = groupAttrs(this.params.attr, ['grid', 'legend', 'card'])
       group.grid = group.grid ?? {}
       this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
+      this.params.noTag = true
       if (group.card) {
         group.card.border = true
         let sentence = `
@@ -25,14 +27,15 @@ async function fieldset () {
         }
         const html = await this.component.buildSentence(sentence)
         this.params.html = await this.component.buildTag({ tag: 'card', attr: group.card, html })
-        this.params.noTag = true
+        this.params.html = await this.component.buildSentence(`<c:grid-col col="12">${this.params.html}</c:grid-col>`)
       } else {
         group.legend.margin = group.legend.margin ?? 'start-3'
         const legend = this.params.attr.legend ? (await this.component.buildTag({ tag: 'heading', attr: group.legend, html: group._.legend })) : ''
         this.params.html = `${legend}\n${this.params.html}`
+        this.params.attr.margin = this.params.attr.margin ?? req.getSetting('waibuBootstrap:widget.fieldset.margin')
+        this.params.html = await this.component.buildSentence(`<c:div margin="${this.params.attr.margin}">${this.params.html}</c:div>`)
       }
       this.params.attr = omit(group._, ['legend', 'card'])
-      this.params.html = await this.component.buildSentence(`<c:grid-col col="12">${this.params.html}</c:grid-col>`)
     }
   }
 }

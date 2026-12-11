@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-11
+
+- [2.20.3] Bug fix in `fieldset` widget
+
 ## 2026-12-09
 
 - [2.20.2] Bug fix in `video-popup` widget

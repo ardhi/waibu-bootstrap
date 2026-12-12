@@ -1,7 +1,7 @@
 function formatSentence (item) {
   const { kebabCase, omit, merge } = this.app.lib._
   const { isSet } = this.app.lib.aneka
-  if (item.divider) return '<c:li class="nav-item"><c:hr margin="y-2"/></c:li>'
+  if (item.divider || item.title === '-') return '<c:li class="nav-item"><c:hr margin="y-2"/></c:li>'
   const cmp = kebabCase(item.component ?? 'navItem')
   const icon = item.icon
   const html = item.html ?? ''
@@ -40,7 +40,6 @@ async function sidebar () {
     build = async () => {
       const { generateId } = this.app.lib.aneka
       const { omit, filter } = this.app.lib._
-      this.component.locals.sidebar = this.component.locals.sidebar ?? []
       this.params.attr.margin = this.params.attr.margin ?? 'all-3'
       this.params.attr.style.position = 'sticky'
       this.params.attr.style.top = 0
@@ -55,8 +54,9 @@ async function sidebar () {
         this.params.attr.align = this.params.attr.align ?? 'center'
         this.params.attr.margin = 'all-0'
         if (this.params.attr.autoFill) {
+          const allItems = this.component.locals.sidebar.length === 0 ? this.component.locals.menu.pages : []
           // top
-          let items = filter(this.component.locals.sidebar ?? [], s => !s.bottom)
+          let items = filter(allItems, s => !s.bottom)
           html.push(`<c:nav tag="ul" flex="column" margin="bottom-auto" text="align:${this.params.attr.align}" type="pills" ${this.params.attr.expanded ? '' : 'padding="all-1"'}>`)
           for (const item of items) {
             html.push(formatSentence.call(this, item))
@@ -64,7 +64,7 @@ async function sidebar () {
           html.push('</c:nav>')
           // bottom
           html.push(`<c:nav tag="ul" flex="column" text="align:${this.params.attr.align}" type="pills" ${this.params.attr.expanded ? '' : 'padding="all-1"'} ${this.params.attr.fancyProfile ? 'fancy-profile' : ''}>`)
-          items = filter(this.component.locals.sidebar ?? [], s => s.bottom)
+          items = filter(allItems, s => s.bottom)
           for (const item of items) {
             html.push(formatSentence.call(this, item))
           }
@@ -74,7 +74,6 @@ async function sidebar () {
         this.params.attr.style.width = this.params.attr.style.width ?? '280px'
       }
       this.params.html = await this.component.buildSentence(`<c:div dim="height:100" flex="column">\n${this.params.html}\n${html.join('\n')}\n</c:div>`)
-      this.params.attr = omit(this.params.attr, ['width', 'side', 'mini', 'autoFill', 'align'])
     }
   }
 }

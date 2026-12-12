@@ -54,7 +54,7 @@ async function sidebar () {
         this.params.attr.align = this.params.attr.align ?? 'center'
         this.params.attr.margin = 'all-0'
         if (this.params.attr.autoFill) {
-          const allItems = this.component.locals.sidebar.length === 0 ? this.component.locals.menu.pages : []
+          const allItems = this.component.locals.sidebar
           // top
           let items = filter(allItems, s => !s.bottom)
           html.push(`<c:nav tag="ul" flex="column" margin="bottom-auto" text="align:${this.params.attr.align}" type="pills" ${this.params.attr.expanded ? '' : 'padding="all-1"'}>`)

@@ -17,7 +17,7 @@ async function videoPopup () {
           sentence.push(`src="${olvs[0].src}" ${this.params.attr.autoPlay ? 'auto-play' : ''} /></c:modal-body>`)
         } else {
           sentence.push(`<c:div x-data="{ tab: '${olvs[0].src}', tabChange: val => {} }" x-init="$watch('tab', tabChange)">`)
-          sentence.push('<c:modal-header padding="bottom-0"><c:nav type="tabs">')
+          sentence.push('<c:modal-header padding="bottom:0"><c:nav type="tabs">')
           for (const i in olvs) {
             const title = olvs[i].title ?? path.basename(olvs[i].src.split('?')[0].split('#')[0])
             sentence.push(`<c:nav-item content="${title}" :class="{ 'active': tab === '${olvs[i].src}' }" @click="tab = '${olvs[i].src}'" />`)

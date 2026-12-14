@@ -16,6 +16,7 @@ async function navItem () {
       const { breakNsPath, buildNsPath } = this.app.bajo
       const { $ } = this.component
       const group = groupAttrs(this.params.attr, ['dropdown', 'badge'])
+      if (this.params.attr.color) this.params.attr.style.color = this.params.attr.color
       this.params.attr = group._
       if (this.app.waibu &&
         this.params.attr.href &&

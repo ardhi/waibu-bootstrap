@@ -26,7 +26,7 @@ async function accordionItem () {
         'x-data': true,
         '@click': `$dispatch('accordion-item', { id: $el.closest('.accordion').id,  cls: '${clsList.join(' ')}' })`
       }
-      const btn = await this.component.buildTag({ tag: 'button', attr: btnAttr, html: `<c:span margin="end-2">${this.params.attr.header}</c:span>` })
+      const btn = await this.component.buildTag({ tag: 'button', attr: btnAttr, html: `<c:span margin="end:2">${this.params.attr.header}</c:span>` })
       const header = [`<c:h2 ${stringifyAttribs(group.header)}>`, btn, '</c:h2>']
       const body = await this.component.buildTag({ tag: 'div', attr: group.body, html: this.params.html })
       const details = [`<div id="${this.params.attr.id}" class="accordion-collapse collapse${this.params.attr.showOnStart ? ' show' : ''}">`,

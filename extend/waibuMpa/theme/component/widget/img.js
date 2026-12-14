@@ -1,6 +1,7 @@
 import { mask } from './video.js'
 
 export async function buildImg () {
+  const { omit, last } = this.app.lib._
   const cls = 'img'
   this.selector = `img[class^='${cls}']`
   this.component.normalizeAttr(this.params, { tag: 'img' })
@@ -26,6 +27,13 @@ export async function buildImg () {
       const body = '<c:modal fullscreen=md scroll size=lg id=' + id + '><c:img-popup responsive src=\\'${src}\\' /></c:modal>'
       return await wbs.openModal(id, body)
     }}`
+  }
+  if (this.params.attr.linkOnly) {
+    this.params.tag = 'a'
+    this.params.attr.href = '#'
+    this.params.html = last(this.params.attr.src.split('?')[0].split('#')[0].split('/'))
+    this.params.attr = omit(this.params.attr, ['linkOnly', 'responsive', 'thumbnail', 'elClass', 'ratio', 'holder', 'src'])
+    return
   }
   this.params.prepend = '<div style="height:100%;" ' +
     `class="d-flex justify-content-center align-items-center ${this.params.attr.elClass || ''} ${ratio}">`

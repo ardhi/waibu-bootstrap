@@ -26,7 +26,7 @@ async function navDropdownSetting () {
             <div>
               <c:dropdown-item href="sumba:/your-stuff/profile">
                 <c:img src="dobo:/attachment/SumbaUser/${req.user.id}/profile/main.png" responsive rounded />
-                <c:div margin="top-1">${req.user.firstName} ${req.user.lastName}</c:div>
+                <c:div margin="top:1">${req.user.firstName} ${req.user.lastName}</c:div>
               </c:dropdown-item>
             </div>
           `)

@@ -21,21 +21,21 @@ async function appLauncher () {
         launcher += `<c:div padding="x-3 ${menu === 'home' ? 'bottom-3' : ''}">`
         launcher += '<c:navbar padding="y-0"><c:nav tag="ul">\n'
         for (const t of toolbar) {
-          if (t === 'home') launcher += '<c:nav-item href="/" icon="house" padding="end-2" />\n'
+          if (t === 'home') launcher += '<c:nav-item href="/" icon="house" padding="end:2" />\n'
         }
         launcher += '</c:nav>\n<c:nav tag="ul">\n'
         for (const t of toolbar) {
-          if (t === 'user' && this.app.sumba) launcher += '<c:sumba-nav-dropdown-user padding="end-2" />\n'
+          if (t === 'user' && this.app.sumba) launcher += '<c:sumba-nav-dropdown-user padding="end:2" />\n'
           if (t === '-') launcher += '<c:nav-divider />\n'
-          if (t === 'fullscreen') launcher += '<c:nav-toggle-fullscreen padding="end-2" />\n'
-          if (t === 'darkmode') launcher += '<c:nav-dropdown-darkmode padding="end-2" dropdown-menu-dir="end" />\n'
-          if (t === 'language') launcher += '<c:nav-dropdown-language padding="end-2" dropdown-menu-dir="end" />\n'
+          if (t === 'fullscreen') launcher += '<c:nav-toggle-fullscreen padding="end:2" />\n'
+          if (t === 'darkmode') launcher += '<c:nav-dropdown-darkmode padding="end:2" dropdown-menu-dir="end" />\n'
+          if (t === 'language') launcher += '<c:nav-dropdown-language padding="end:2" dropdown-menu-dir="end" />\n'
         }
         launcher += '</c:nav></c:navbar></c:div>\n'
       }
       const items = this.component.locals.menu[menu] ?? []
       if (menu === 'pages') {
-        launcher += '<c:hr margin="all-0" /><c:accordion no-border>\n'
+        launcher += '<c:hr margin="all:0" /><c:accordion no-border>\n'
         for (const m of items) {
           const sm = []
           if (!m.children) continue
@@ -54,14 +54,14 @@ async function appLauncher () {
           `
         }
       } else {
-        launcher += '<c:div padding="start-3 bottom-3 end-3">'
+        launcher += '<c:div padding="start:3 bottom:3 end:3">'
         launcher += '<c:grid-row gutter="1">\n'
         for (const m of items) {
           launcher += `
             <c:grid-col col="4" text="align:center">
-              <c:a href="${m.href}" display="type:block" border rounded padding="all-2" text="decoration:none">
+              <c:a href="${m.href}" display="type:block" border rounded padding="all:2" text="decoration:none">
                 <c:img src="waibuMpa:/logo/${m.ns}" class="app-launcher-img" height="60" fluid/>
-                <c:div margin="top-2">${m.title}</c:div>
+                <c:div margin="top:2">${m.title}</c:div>
               </c:a>
             </c:grid-col>
           `

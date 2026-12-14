@@ -11,7 +11,7 @@ async function customAttributes () {
     'tooltipPlacement', 'popoverPlacement', 'menuScroll', 'content', 'badge', 'noLabel',
     'description', 'wrapper', 'noWrapper', 'responsive', 'thumbnail', 'ohref', 'active',
     'ratio', 'osrc', 'popupSrc', 'noMask', 'titleIconEnd', 'titleIcon', 'noIconLink',
-    'titleDate', 'titleAlignItems', 'titleType', 'mimeType', 'elClass')
+    'titleDate', 'titleAlignItems', 'titleType', 'mimeType', 'elClass', 'onList')
   return attrs
 }
 

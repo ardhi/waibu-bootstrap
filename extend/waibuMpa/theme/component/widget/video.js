@@ -4,8 +4,8 @@ export async function mask () {
   if (this.params.attr.noMask) return
   const style = 'top:0; left: 0; z-index:100; background-color:rgba(0,0,0,0.25); width:100%; height:100%; position:absolute;'
   let title = ''
-  if (this.params.attr.titleDate) title += `<c:div text="color:light" margin="bottom-2" content="${this.params.attr.titleDate}" style="font-size:smaller" />`
-  if (this.params.attr.title) title += `<c:heading text="color:light" type="${this.params.attr.titleType ?? '5'}" margin="all-0">${this.params.attr.title} ${this.params.attr.titleIconEnd ? `<c:icon name="${this.params.attr.titleIconEnd}" />` : ''}</c:heading>`
+  if (this.params.attr.titleDate) title += `<c:div text="color:light" margin="bottom:2" content="${this.params.attr.titleDate}" style="font-size:smaller" />`
+  if (this.params.attr.title) title += `<c:heading text="color:light" type="${this.params.attr.titleType ?? '5'}" margin="all:0">${this.params.attr.title} ${this.params.attr.titleIconEnd ? `<c:icon name="${this.params.attr.titleIconEnd}" />` : ''}</c:heading>`
   const elClass = this.params.attr.elClass ? `class="${this.params.attr.elClass}"` : ''
   this.params.attr.titleAlignItems = this.params.attr.titleAlignItems ?? 'end'
   this.params.attr.titlePadding = this.params.attr.titlePadding ?? 'all:4'
@@ -62,11 +62,11 @@ async function handleNative () {
 }
 
 export async function buildVideo () {
-  const { pick } = this.app.lib._
+  const { pick, last, omit } = this.app.lib._
   this.component.normalizeAttr(this.params, { tag: 'div' })
   this.params.attr.class.push('h-100')
-  const ratio = this.params.attr.ratio ? `ratio ratio-${this.params.attr.ratio}` : ''
-  this.params.attr.class.push(ratio)
+  this.params.attr.ratio = this.params.attr.ratio ?? '16x9'
+  if (!this.params.attr.linkOnly) this.params.attr.class.push(`ratio ratio-${this.params.attr.ratio}`)
   const ext = path.extname(this.params.attr.src).toLowerCase()
   if (ext === '.olv') {
     await handleOlv.call(this)
@@ -83,11 +83,18 @@ export async function buildVideo () {
     if (this.params.attr.title || this.params.attr.popupTitle) title = `title=\\'${this.params.attr.popupTitle ?? this.params.attr.title}\\'`
     this.params.attr['x-data'] = `{ async click () {
       const id = wmpa.randomId()
-      const body = '<c:modal fullscreen=md scroll size=lg id=' + id + '><c:video-popup ${title} ratio=\\'${ratio}\\' ${ext === '.olv' ? 'iframe' : ''} ' +
+      const body = '<c:modal fullscreen=md scroll size=lg id=' + id + '><c:video-popup ${title} ratio=\\'${this.params.attr.ratio}\\' ${ext === '.olv' ? 'iframe' : ''} ' +
         '${this.params.attr.autoPlay ? 'auto-play' : ''} src=\\'${this.params.attr.src}\\' mime-type=\\'${this.params.attr.mimeType}\\' ' +
         '/></c:modal>'
       return await wbs.openModal(id, body)
     }}`
+  }
+  if (this.params.attr.linkOnly) {
+    this.params.tag = 'a'
+    this.params.attr.href = '#'
+    this.params.html = last(this.params.attr.src.split('?')[0].split('#')[0].split('/'))
+    this.params.attr = omit(this.params.attr, ['linkOnly', 'responsive', 'thumbnail', 'elClass', 'ratio', 'holder', 'src'])
+    return
   }
   if (this.params.attr.popup || this.params.attr.title) await mask.call(this)
   this.params.attr = pick(this.params.attr, ['class', 'style', 'id', '@click', 'x-data', 'role', 'x-show'])

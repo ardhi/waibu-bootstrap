@@ -63,7 +63,7 @@
   vertical-align: -0.375em;
 }
 
-.sidebar .nav-item a {
+.sidebar .nav-item.dropdown > a {
   width:calc(100% - 0.5rem);
 }
 

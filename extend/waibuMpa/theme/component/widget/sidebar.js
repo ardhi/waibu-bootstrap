@@ -8,6 +8,7 @@ async function sidebar () {
     }
 
     renderMiniLine = (item) => {
+      const { req } = this.component
       const { kebabCase, omit, merge } = this.app.lib._
       const { isSet } = this.app.lib.aneka
       const line = []
@@ -23,7 +24,12 @@ async function sidebar () {
       if (this.params.attr.text && !attr.active) attr.text = this.params.attr.text
       if (!isSet(attr.active)) attr.active = item.ohref && this.component.req.url.split('?')[0].startsWith(item.ohref ?? '')
       if (!attr.active) attr.background = 'color:transparent'
-      if (this.params.attr.contrast) attr.color = `var(--bs-${attr.active ? 'dark' : 'light'})`
+      if (req.darkMode) attr.color = 'var(--bs-light)'
+      else {
+        attr.color = 'var(--bs-body-color)'
+        if (this.params.attr.contrast === 'dark') attr.color = attr.active ? 'var(--bs-dark)' : 'var(--bs-light)'
+        else if (this.params.attr.contrast === 'light') attr.color = attr.active ? 'var(--bs-light)' : 'var(--bs-dark)'
+      }
       line.push(`<c:${cmp}`)
       for (const k in attr) {
         line.push(attr[k] === true ? k : `${k}="${attr[k]}"`)
@@ -48,7 +54,7 @@ async function sidebar () {
       const tops = items.filter(item => !item.bottom)
       this.params.attr.align = this.params.attr.align ?? 'center'
       this.params.attr.margin = 'all-0'
-      body.push(`<c:nav tag="ul" data-mdb-theme="light" flex="column" margin="bottom:auto top:2" text="align:${this.params.attr.align}" type="pills" ${this.params.attr.expanded ? '' : 'padding="all:1"'}>`)
+      body.push(`<c:nav tag="ul" flex="column" margin="bottom:auto top:2" text="align:${this.params.attr.align}" type="pills" ${this.params.attr.expanded ? '' : 'padding="all:1"'}>`)
       body.push(...tops.map(item => this.renderMiniLine(item)))
       body.push('</c:nav>')
 
@@ -71,7 +77,7 @@ async function sidebar () {
       else this.params.attr.style.left = 0
       this.params.attr.dim = 'height:viewport'
       this.params.attr.id = generateId('alpha')
-
+      if (this.params.attr.contrast === true) this.params.attr.contrast = 'dark'
       const html = []
       const items = this.params.attr.options ? base64JsonDecode(this.params.attr.options) : []
       if (this.params.attr.autoFill) items.push(...(this.component.locals.sidebar ?? []))

@@ -67,6 +67,10 @@
   width:calc(100% - 0.5rem);
 }
 
+.form-label {
+  margin-bottom: 0.2rem;
+}
+
 /* Target mobile screens only (below Bootstrap's 'md' breakpoint) */
 @media (max-width: 767.98px) {
   .dropdown-menu.show {

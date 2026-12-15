@@ -50,10 +50,14 @@ export async function buildFormHint (group, tag, cls) {
 
 export async function buildFormLabel (group, tag, cls) {
   const { omit } = this.app.lib._
+  const { req } = this.component
   group.label.for = group._.id
   if (!group.label.floating) group.label.class.push(cls ?? 'form-label')
   group.label = omit(group.label, ['floating'])
-  return await this.component.buildTag({ tag: tag ?? 'label', attr: group.label, html: group._.label })
+  let html = group._.label
+  const colon = this.params.attr.colon ?? req.getSetting('waibuBootstrap:widget.formLabel.colon')
+  if (colon && !this.params.attr.labelFloating) html += ':'
+  return await this.component.buildTag({ tag: tag ?? 'label', attr: group.label, html })
 }
 
 export async function buildFormInput (group) {
@@ -109,6 +113,7 @@ export async function buildFormPlaintext (group) {
   const { omit } = this.app.lib._
   const attr = await getInputAttr.call(this, group, false, true)
   attr.class.push('form-control-plaintext')
+  if (!this.params.attr.labelFloating) attr.class.push('form-control', 'border')
   attr.readonly = ''
   return await this.component.buildTag({ tag: 'div', attr: omit(attr, ['value']), html: attr.value })
 }

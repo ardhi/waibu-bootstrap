@@ -128,6 +128,8 @@ export async function build (handler) {
 async function formInput () {
   return class FormInput extends this.app.baseClass.MpaWidget {
     build = async () => {
+      const { req } = this.component
+      this.params.attr.labelFloating = this.params.attr.labelFloating ?? req.getSetting('waibuBootstrap:widget.formInput.labelFloating')
       await build.call(this, buildFormInput)
     }
   }

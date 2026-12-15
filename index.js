@@ -34,6 +34,12 @@ async function factory (pkgName) {
           },
           fieldset: {
             margin: 'bottom:2 bottom:3-md bottom:4-lg'
+          },
+          formInput: {
+            labelFloating: true
+          },
+          formLabel: {
+            colon: true
           }
         }
       }

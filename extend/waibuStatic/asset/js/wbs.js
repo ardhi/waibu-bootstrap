@@ -104,7 +104,7 @@ class Wbs {
           this.$el.closest('.modal-body').querySelector('button[type=submit]').click()
         }
       }" @keyup.enter="submit" value="` + (value ?? opts.value) + '"/>',
-      msg ? ('<c:div margin="top-3"><c:t>' + msg + '</c:t></c:div>') : ''
+      msg ? ('<c:div margin="top:3"><c:t>' + msg + '</c:t></c:div>') : ''
     ].join('\n')
     opts.close = opts.close ?? ''
     opts.buttons = [
@@ -162,7 +162,7 @@ class Wbs {
       body.push(`<c:div dim="width:100"><c:t value="${transValue}">${msg}</c:t></c:div>`)
       body.push('</c:div>')
     }
-    body.push('<c:div flex="justify-content:end" margin="top-3">')
+    body.push('<c:div flex="justify-content:end" margin="top:3">')
     body.push(...buttons)
     body.push('</c:div></c:modal>')
     const options = _.pick(opts, ['theme', 'iconset'])

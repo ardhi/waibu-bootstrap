@@ -32,11 +32,12 @@ async function sidebar () {
       }
       line.push(`<c:${cmp}`)
       for (const k in attr) {
-        line.push(attr[k] === true ? k : `${k}="${attr[k]}"`)
         if (k.endsWith('tooltip')) line.push(`tooltip-placement="${this.params.attr.side === 'end' ? 'left' : 'right'}"`)
-        if (k === 'dropdown' && !cmp.includes('dropdown')) {
-          line.push('dropdown-dir="end"')
+        if ((k === 'dropdown' && !cmp.includes('dropdown')) || k === 'children') {
+          line.push('dropdown-dir="end"', 'dropdown-auto-close="outside"')
         }
+        if (k === 'children') continue
+        line.push(attr[k] === true ? k : `${k}="${attr[k]}"`)
       }
       if (cmp.includes('dropdown')) line.push('dropdown-dir="end"')
       line.push('>')
@@ -44,7 +45,15 @@ async function sidebar () {
         if (this.params.attr.expanded) line.push(`<c:icon name="${icon}" />`)
         else line.push(`<c:icon name="${icon}" />`)
       }
-      line.push(`${item.html ?? ''}</c:${cmp}>`)
+      if (item.children) {
+        line.push('<c:dropdown-item header t:content="' + item.title + '" />')
+        line.push('<c:dropdown-item divider padding="all:0" />')
+        for (const child of item.children) {
+          if (child.title === '-') line.push('<c:dropdown-item divider padding="all:0" />')
+          else line.push(`<c:dropdown-item href="${child.href ?? ''}" t:content="${child.title}" />`)
+        }
+      } else line.push(item.html ?? '')
+      line.push(`</c:${cmp}>`)
       return line.join(' ')
     }
 
@@ -80,7 +89,11 @@ async function sidebar () {
       if (this.params.attr.contrast === true) this.params.attr.contrast = 'dark'
       const html = []
       const items = this.params.attr.options ? base64JsonDecode(this.params.attr.options) : []
-      if (this.params.attr.autoFill) items.push(...(this.component.locals.sidebar ?? []))
+      if (this.params.attr.autoFill) {
+        const sidebar = [...this.component.locals.sidebar]
+        if (sidebar.length === 0) sidebar.push(...this.component.locals.menu.pages)
+        items.push(...sidebar)
+      }
 
       if (this.params.attr.mini) {
         html.push(this.renderMini(items))

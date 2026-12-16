@@ -18,6 +18,8 @@ async function navItem () {
       const group = groupAttrs(this.params.attr, ['dropdown', 'badge'])
       if (this.params.attr.color) this.params.attr.style.color = this.params.attr.color
       this.params.attr = group._
+      if (this.params.attr.href === true) this.params.attr.href = '#'
+      if (this.params.attr.ohref === true) this.params.attr.ohref = '#'
       if (this.app.waibu &&
         this.params.attr.href &&
         this.params.attr.ohref &&

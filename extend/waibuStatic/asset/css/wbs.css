@@ -55,18 +55,6 @@
   bottom: 50px !important;
 }
 
-.sidebar [class^=bi] {
-  font-size: 1.5rem;
-}
-
-.sidebar [class^=bi]::before {
-  vertical-align: -0.375em;
-}
-
-.sidebar .nav-item.dropdown > a {
-  width:calc(100% - 0.5rem);
-}
-
 .form-label {
   margin-bottom: 0.2rem;
 }

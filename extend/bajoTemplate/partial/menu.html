@@ -1,0 +1,17 @@
+<% for (const cat of menu.pages) { %>
+  <% if (cat.children.length > 1) { %>
+  <c:nav-item <% if (attr.forceText && !_meta.darkMode) { %>text="color:light"<% } %> <%= cat.title ? ('t:content="' + cat.title + '"') : '' %> <%= cat.title ? '' : (cat.icon ? ('icon="' + cat.icon + '"') : '') %> dropdown>
+    <% for (const child of cat.children) { %>
+      <% if (child.title === '-') { %>
+      <c:dropdown-item divider />
+      <% } else if (child.header) { %>
+      <c:dropdown-item header t:content="<%= child.title %>" />
+      <% } else { %>
+      <c:dropdown-item href="<%= child.href %>" t:content="<%= child.title %>" />
+      <% } %>
+    <% } %>
+  </c:nav-item>
+  <% } else { %>
+  <c:nav-item <% if (attr.forceText && !_meta.darkMode) { %>text="color:light"<% } %> href="<%= cat.children[0].href %>" <%= cat.children[0].icon ? ('icon="' + cat.children[0].icon + '"') : '' %> <%= cat.children[0].title ? ('t:content="' + cat.children[0].title + '"') : '' %> />
+  <% } %>
+<% } %>

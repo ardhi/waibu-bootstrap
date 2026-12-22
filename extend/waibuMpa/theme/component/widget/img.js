@@ -35,10 +35,12 @@ export async function buildImg () {
     this.params.attr = omit(this.params.attr, ['linkOnly', 'responsive', 'thumbnail', 'elClass', 'ratio', 'holder', 'src'])
     return
   }
-  this.params.prepend = '<div style="height:100%;" ' +
-    `class="d-flex justify-content-center align-items-center ${this.params.attr.elClass || ''} ${ratio}">`
-  const cover = this.params.attr.title ? (await mask.call(this)) : ''
-  this.params.append = `${cover}</div>`
+  if (!this.params.attr.noWrapper) {
+    this.params.prepend = '<div style="height:100%;" ' +
+      `class="d-flex justify-content-center align-items-center ${this.params.attr.elClass || ''} ${ratio}">`
+    const cover = this.params.attr.title ? (await mask.call(this)) : ''
+    this.params.append = `${cover}</div>`
+  }
 }
 
 async function img () {

@@ -6,13 +6,13 @@ async function card () {
       super(options)
       this.selector = '.' + cls
       this.component.normalizeAttr(this.params, { tag: 'div', cls })
-      this.params.attr.border = this.params.attr.border ?? true
-      if (this.params.attr.noBorder) delete this.params.attr.border
     }
 
     build = async () => {
-      const { $ } = this.component
+      const { $, req } = this.component
       const children = $(`<div>${this.params.html}</div>`).children()
+      this.params.attr.border = this.params.attr.border ?? req.getSetting('waibuBootstrap:widget.card.border')
+      this.params.attr.shadow = this.params.attr.shadow ?? req.getSetting('waibuBootstrap:widget.card.shadow')
       this.params.html = children.each(function (idx) {
         if (idx === 0 && this.name === 'img') $(this).addClass('card-img-top')
         if ($(this).hasClass('list-group')) $(this).addClass('list-group-flush')

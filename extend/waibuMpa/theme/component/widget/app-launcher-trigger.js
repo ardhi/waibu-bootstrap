@@ -22,9 +22,10 @@ async function appLauncherTrigger () {
     build = async () => {
       const { groupAttrs, stringifyAttribs } = this.app.waibuMpa
       const group = groupAttrs(this.params.attr, ['img'])
+      const type = this.component.req.darkMode ? 'dark' : (this.params.attr.contrast ? 'dark' : 'light')
       this.params.attr = group._
       let src = group.img.src
-      if (!src) src = 'waibuMpa:/logo/main'
+      if (!src) src = `waibuMpa:/logo/default?type=${type}`
       this.params.tag = 'a'
       const sentence = [
         `<c:img src="${src}"`,

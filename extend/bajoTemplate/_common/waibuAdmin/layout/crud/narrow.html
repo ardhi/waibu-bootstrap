@@ -1,0 +1,22 @@
+<c:page-start title="<%= page.fullTitle %>" />
+<c:div flex>
+  <!-- include waibuBootstrap.partial:/sidebar.html -->
+  <c:main flex="fill column" style="min-width: 0;">
+    <!-- include waibuBootstrap.partial:/navbar.html|{"noAdminLink":true} -->
+    <c:container style="max-width: 960px;" margin="start:0 start:2-lg top:4-lg top:2 bottom:5-lg bottom:2" breakpoint="sm">
+      <% if (arguments[0].addOns && arguments[0].addOns.length > 0) { %>
+      <c:grid-row>
+        <c:grid-col col="8-md 9-lg">
+      <% } %>
+          <!-- body -->
+      <% if (arguments[0].addOns && arguments[0].addOns.length > 0) { %>
+        </c:grid-col>
+        <c:grid-col col="4-md 3-lg">
+          <c:div id="sb-addons"></c:div>
+        </c:grid-col>
+      </c:grid-row>
+      <% } %>
+    </c:container>
+  </c:main>
+</c:div>
+<c:page-end back-to-top/>

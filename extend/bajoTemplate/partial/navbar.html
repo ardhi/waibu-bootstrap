@@ -1,0 +1,23 @@
+<% const _bg = attr.bg ?? (_meta.darkMode ? 'color:dark-subtle' : 'color:secondary-subtle') %>
+<c:navbar auto-fill mobile-only position="type:sticky-top" background="<%= _bg %>" expandable padding="x-3" border="side:bottom">
+  <div id="navbar-brand">
+    <c:navbar-brand display="type:inline-block" tag="div">
+      <c:div flex="align-items:center">
+        <c:img src="waibuMpa:/logo/default?type=light" height="50" display="type:none-md" no-wrapper />
+        <c:heading margin="all:0 end:3" type="5" t:content="<%= page.ns %>" text="color:danger" />
+        <c:heading margin="all:0 end:3" type="5" t:content="<%= page.fullTitle %>" />
+      </c:div>
+    </c:navbar-brand>
+  </div>
+  <div id="navbar-end">
+    <% if (_hasPlugin('sumba')) { %>
+    <c:sumba-nav-dropdown-user title <% if (attr.noAdminLink) { %>no-admin-link<% } %> admin-link-size="sm" />
+    <% } %>
+    <c:nav-divider display="type:none type:block-md"/>
+    <c:div flex="justify-content:start">
+      <c:nav-dropdown-darkmode margin="end:3 end:0-md" dropdown-menu-dir="end" />
+      <c:nav-dropdown-language dropdown-menu-dir="end" />
+      <c:nav-toggle-fullscreen margin="end:3 end:0-md"/>
+    </c:div>
+  </div>
+</c:navbar>

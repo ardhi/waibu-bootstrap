@@ -1,0 +1,5 @@
+<c:sidebar display="type:none type:block-md"
+  <%= _meta.darkMode ? 'background="color:dark-subtle"' : 'background="color:primary" text="color:light" active-text="color:dark" active-background="color:primary-subtle"' %>
+  align="start" mini expanded auto-fill border="side:end">
+  <c:app-launcher-trigger x-data @click="wbs.appLauncher()" border="side:bottom" img-dim-height="56" />
+</c:sidebar>

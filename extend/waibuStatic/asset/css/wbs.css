@@ -65,3 +65,7 @@
     width: 100% !important;
   }
 }
+
+.sidebar .nav-item a:not(.active) {
+  background-color: transparent;
+}

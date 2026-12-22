@@ -8,6 +8,7 @@ async function form () {
 
     build = async () => {
       this.component.locals.form = this.component.locals.form ?? {}
+      const { req } = this.component
       const { pascalCase } = this.app.lib.aneka
       const { isEmpty, omit, has } = this.app.lib._
       const { attrToArray } = this.app.waibu
@@ -20,8 +21,10 @@ async function form () {
       }
       const group = groupAttrs(this.params.attr, ['grid'])
       group.grid = group.grid ?? {}
+      group.grid.gutter = group.grid.gutter ?? req.getSetting('waibuBootstrap:widget.fieldset.gridGutter')
+      if (this.params.attr.noGrid) delete group.grid
       this.params.attr = group._
-      this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
+      if (group.grid) this.params.html = await this.component.buildTag({ tag: 'gridRow', attr: group.grid, html: this.params.html })
       if (this.params.attr.button === true) this.params.attr.button = 'reset:reset-secondary submit:submit-primary'
       if (this.params.attr.button) {
         const rBtns = []

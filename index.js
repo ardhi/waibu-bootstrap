@@ -23,23 +23,36 @@ async function factory (pkgName) {
           toastAutohideDelayDur: '5s'
         },
         widget: {
+          _dark: {
+            card: {
+              border: true,
+              shadow: false
+            }
+          },
+          gridRow: {
+            gutter: 'all:2 all:4-lg'
+          },
+          card: {
+            border: 'width:0',
+            shadow: true
+          },
           cardHeader: {
-            padding: 'all-2 all-4-md y-3-md'
+            padding: 'all:2 all:4-md y:3-md'
           },
           cardBody: {
-            padding: 'all-2 all-4-md y-3-md'
+            padding: 'all:2 all:4-md'
           },
           cardFooter: {
-            padding: 'all-2 all-4-md y-3-md'
+            padding: 'all:2 all:4-md y:3-md'
           },
           fieldset: {
-            margin: 'bottom:2 bottom:3-md bottom:4-lg'
+            gridGutter: 'all:2'
           },
           formInput: {
             labelFloating: true
           },
           formLabel: {
-            colon: true
+            colon: false
           }
         }
       }

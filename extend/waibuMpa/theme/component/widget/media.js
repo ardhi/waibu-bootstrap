@@ -17,19 +17,20 @@ async function media () {
 
     build = async () => {
       const { fetchUrl } = this.app.bajoExtra
+      const { get } = this.app.lib._
       const { server } = this.app.waibu.config
       const src = (this.params.attr.src ?? '').split('?')[0].split('#')[0]
       const resp = await this.postProcess(src)
       if (resp !== 'invalid') return resp
       // can't detect media type, return not found image
+      const apiKey = get(this.component, 'req.user.apiKey')
       if (src.startsWith('/db/')) {
         const url = `http://${server.host}:${server.port}${this.params.attr.src}`
         const opts = {
-          headers: {
-            Authorization: `Bearer ${this.component.req.user.apiKey}`
-          },
+          headers: {},
           query: { meta: 'true' }
         }
+        if (apiKey) opts.headers.Authorization = `Bearer ${apiKey}`
         const resp = await fetchUrl(url, opts)
         this.params.attr.src = resp.url ? decodeURI(resp.url) : this.params.attr.src.replaceAll('meta=true', '')
         const ret = await this.postProcess()

@@ -1,7 +1,6 @@
 import { breakpoints, widths, parseVariant } from './_lib.js'
 
-const xwidths = ['0', ...widths]
-const prefixes = ['x', 'y', '']
+const prefixes = ['x', 'y', 'all']
 
 function gutter ({ key, params }) {
   const { isString } = this.app.lib._
@@ -15,7 +14,7 @@ function gutter ({ key, params }) {
         w = ''
       }
       if (!prefixes.includes(w)) break
-      params.attr.class.push(parseVariant.call(this, { cls: `g${w}`, value: b, values: xwidths, variants: breakpoints, prepend: true }))
+      params.attr.class.push(parseVariant.call(this, { cls: `g${w === 'all' ? '' : w}`, value: b, values: widths, variants: breakpoints, prepend: true }))
     }
   }
 }

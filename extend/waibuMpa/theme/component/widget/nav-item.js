@@ -5,8 +5,11 @@ async function navItem () {
   return class NavItem extends this.app.baseClass.MpaWidget {
     constructor (options) {
       super(options)
+      const { groupAttrs } = this.app.waibuMpa
       this.selector = '.' + cls
-      this.component.normalizeAttr(this.params, { tag: 'a', cls: 'nav-link', href: this.params.attr.href ?? '#' })
+      const group = groupAttrs(this.params.attr, ['btn'])
+      const linkCls = group.btn ? `btn ${group.btn.color ? ('btn-' + group.btn.color) : ''} ${group.btn.size ? ('btn-' + group.btn.size) : ''}` : 'nav-link'
+      this.component.normalizeAttr(this.params, { tag: 'a', cls: linkCls, href: this.params.attr.href ?? '#' })
     }
 
     build = async () => {
@@ -15,7 +18,7 @@ async function navItem () {
       const { routePath, findRoute } = this.app.waibu
       const { breakNsPath, buildNsPath } = this.app.bajo
       const { $ } = this.component
-      const group = groupAttrs(this.params.attr, ['dropdown', 'badge'])
+      const group = groupAttrs(this.params.attr, ['dropdown', 'badge', 'btn'])
       if (this.params.attr.color) this.params.attr.style.color = this.params.attr.color
       this.params.attr = group._
       if (this.params.attr.href === true) this.params.attr.href = '#'
@@ -54,7 +57,8 @@ async function navItem () {
         this.params.attr.dataBsToggle = toggle
         this.params.attr.ariaControls = id
       }
-      this.params.prepend = `<li class="${cls}${group.dropdown ? ' dropdown' : ''}${(group.dropdown ?? {}).dir ? (' drop' + group.dropdown.dir) : ''}">`
+      const center = (group.btn ?? {}).size ? ' d-flex align-items-center' : ' '
+      this.params.prepend = `<li class="${cls}${center}${group.dropdown ? ' dropdown' : ''}${(group.dropdown ?? {}).dir ? (' drop' + group.dropdown.dir) : ''}">`
       this.params.append = '</li>'
       if (group.badge) {
         group.badge.color = group.badge.color ?? 'danger'

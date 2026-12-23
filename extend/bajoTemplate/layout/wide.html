@@ -5,7 +5,18 @@
     <!-- include waibuBootstrap.partial:/navbar.html -->
     <c:container margin="start:0">
       <c:div padding="x:2-lg all:0 y:2 y:4-lg">
+      <% if (arguments[0].addOns && arguments[0].addOns.length > 0) { %>
+      <c:grid-row>
+        <c:grid-col col="8-md 9-lg">
+      <% } %>
         <!-- body -->
+      <% if (arguments[0].addOns && arguments[0].addOns.length > 0) { %>
+        </c:grid-col>
+        <c:grid-col col="4-md 3-lg">
+          <c:div id="sb-addons"></c:div>
+        </c:grid-col>
+      </c:grid-row>
+      <% } %>
       </c:div>
     </c:container>
   </c:main>

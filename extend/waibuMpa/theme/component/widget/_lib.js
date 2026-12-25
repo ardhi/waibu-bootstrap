@@ -166,6 +166,7 @@ export async function buildFormSelect (group) {
       items.push(trim($(this).prop('outerHTML')))
     })
     html = items.join('\n')
+    console.log(items)
   }
   attr = omit(attr, ['size', 'type', 'options', 'value'])
   return await this.component.buildTag({ tag: attr.tag ?? 'select', attr, html })

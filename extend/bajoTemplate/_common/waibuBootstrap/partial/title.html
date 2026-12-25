@@ -1,0 +1,15 @@
+<c:div flex="justify-content:between column row:sm" margin="bottom-4">
+  <c:heading type="4" margin="x-3">
+    <% const _title = attr.title ? _t(attr.title) : page.title %>
+    <% const _flag = attr.flag ? _t(attr.flag) : page.flag %>
+    <% const _icon = attr.icon ? _t(attr.icon) : page.icon %>
+    <% if (!_.isEmpty(_icon)) { %>
+      <c:icon name="<%= _icon %>" margin="end-2" />
+    <% } %>
+    <% if (!_.isEmpty(_flag)) { %>
+      <c:span class="fi fi-<%= _flag.toLowerCase() %>" margin="end-1" display="type:inline-block"/>
+    <% } %>
+    <%= _title %>
+  </c:heading>
+  <c:div id="heading-end"></c:div>
+</c:div>

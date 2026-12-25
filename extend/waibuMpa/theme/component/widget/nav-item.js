@@ -58,7 +58,7 @@ async function navItem () {
         this.params.attr.ariaControls = id
       }
       const center = (group.btn ?? {}).size ? ' d-flex align-items-center' : ' '
-      this.params.prepend = `<li class="${cls}${center}${group.dropdown ? ' dropdown' : ''}${(group.dropdown ?? {}).dir ? (' drop' + group.dropdown.dir) : ''}">`
+      this.params.prepend = `<li class="${cls}${center}${group.dropdown ? ' dropdown' : ''}${(group.dropdown ?? {}).dir ? (' drop' + group.dropdown.dir) : ''} ${this.params.attr.centered ? 'd-flex align-items-center' : ''}">`
       this.params.append = '</li>'
       if (group.badge) {
         group.badge.color = group.badge.color ?? 'danger'

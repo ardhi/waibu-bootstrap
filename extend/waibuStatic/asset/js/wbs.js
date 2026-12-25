@@ -210,7 +210,7 @@ class Wbs {
     let { type = 'modal' } = opts
     if (_.isArray(body)) body = body.join('\n')
     if (!['modal', 'offcanvas'].includes(type)) type = 'modal'
-    const options = _.pick(opts, ['theme', 'iconset'])
+    const options = _.pick(opts, ['theme', 'iconset', 'serverRender'])
     await wmpa.addComponent(body, { ...options })
     const item = new this.engine[_.upperFirst(type)](`#${id}`)
     const itemEl = document.getElementById(id)

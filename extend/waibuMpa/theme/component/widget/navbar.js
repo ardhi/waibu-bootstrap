@@ -29,7 +29,8 @@ async function navbar () {
       const { groupAttrs } = this.app.waibuMpa
       const { $ } = this.component
 
-      this.params.group = groupAttrs(this.params.attr, ['container', 'drawer'])
+      this.params.group = groupAttrs(this.params.attr, ['container', 'drawer', 'toggler'])
+      this.params.group.toggler = this.params.group.toggler ?? {}
       this.params.attr = cloneDeep(this.params.group._)
       if (this.params.attr.expandable === true) this.params.attr.expandable = 'md'
       let type = 'collapse'
@@ -47,7 +48,7 @@ async function navbar () {
         this.params.attr.class.push(parseSimple.call(this, { cls: `${cls}-expand`, value: this.params.attr.expandable, values: breakpoints }))
         const id = generateId('alpha')
         if (this.params.group.drawer) this.params.group.drawer.id = id
-        const btn = `<button class="navbar-toggler" type="button" data-bs-toggle="${type}" ` +
+        const btn = `<button class="navbar-toggler" type="button" data-bs-toggle="${type}" ${this.params.group.toggler.themeMode ? ('data-bs-theme="' + this.params.group.toggler.themeMode + '"') : ''} ` +
           `data-bs-target="#${id}" aria-controls="${id}"${this.params.attr.drawer ? '' : ' aria-expanded="false"'} aria-label="${this.component.req.t('toggleNavigation')}">` +
           '<span class="navbar-toggler-icon"></span></button>'
         const scroll = this.params.attr.scroll ? `style="--bs-scroll-height: ${numUnit(this.params.attr.scroll, 'px')};"` : ''

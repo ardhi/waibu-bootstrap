@@ -2,7 +2,7 @@ import { dirs, breakpoints, parseSimple, parseVariant } from '../method/after-bu
 
 const cls = 'dropdown'
 const variants = ['center']
-export const autoCloses = [true, 'true', 'false', 'inside', 'outside']
+export const autoCloses = ['true', 'false', 'inside', 'outside']
 
 export async function buildMenu (params = {}) { // scope: component
   const { numUnit } = this.app.bajo

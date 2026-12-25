@@ -14,10 +14,12 @@ async function modal () {
     build = async () => {
       const { isString, omit } = this.app.lib._
       const { groupAttrs } = this.app.waibuMpa
+      const { stringifyAttribs } = this.app.waibuMpa
       const { $ } = this.component
-      const group = groupAttrs(this.params.attr, ['trigger'])
+      const group = groupAttrs(this.params.attr, ['trigger', 'wrapper'])
       this.params.attr = group._
       this.params.attr.class.push(this.params.attr.noFade ? '' : 'fade')
+      group.wrapper = group.wrapper ?? {}
       if (this.params.attr.noDismiss) this.params.attr.dataBsBackdrop = 'static'
       if (this.params.attr.noKeyboard) this.params.attr.dataBsKeyboard = 'false'
       let hasHeader = $(`<div>${this.params.html}</div>`).find('.modal-header').length > 0
@@ -36,10 +38,11 @@ async function modal () {
         const value = this.params.attr.fullscreen === true ? true : (this.params.attr.fullscreen + '-down')
         fullscreen = parseSimple.call(this, { cls: `${cls}-fullscreen`, value, values: fullscreens, acceptTrue: true })
       }
+      const wrapper = await this.component.buildSentence(`<c:div class="modal-content" ${stringifyAttribs(group.wrapper)}>${this.params.html}</div>`)
       this.params.html = `<div class="modal-dialog${this.params.attr.scroll ? ' modal-dialog-scrollable' : ''}` +
         ` ${!this.params.attr.size ? '' : parseSimple.call(this, { cls, value: this.params.attr.size, values: modalSizes })}` +
         ` ${this.params.attr.noCenter ? '' : 'modal-dialog-centered'} ${fullscreen}">` +
-        `<div class="modal-content">${this.params.html}</div></div>`
+        ` ${wrapper}</div>`
       if (group.trigger) {
         group.trigger.dataBsTarget = `#${this.params.attr.id}`
         group.trigger.dataBsToggle = 'modal'

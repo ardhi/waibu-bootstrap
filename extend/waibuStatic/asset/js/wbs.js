@@ -220,6 +220,19 @@ class Wbs {
     item.show()
     return id
   }
+
+  formatForSeries (input, keyName, keyValue) {
+    return input.map(r => {
+      const fvalue = _.get(r, '_fmt.' + keyValue)
+      const [value] = String(fvalue ?? r[keyValue]).split(' ')
+      return {
+        name: _.get(r, '_fmt.' + keyName) ?? r[keyName],
+        value: Number(value),
+        ovalue: r[keyValue],
+        fvalue
+      }
+    })
+  }
 }
 
 const wbs = new Wbs() // eslint-disable-line no-unused-vars

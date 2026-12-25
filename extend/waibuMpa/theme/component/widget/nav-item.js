@@ -19,6 +19,7 @@ async function navItem () {
       const { breakNsPath, buildNsPath } = this.app.bajo
       const { $ } = this.component
       const group = groupAttrs(this.params.attr, ['dropdown', 'badge', 'btn'])
+      if ((group.dropdown ?? {}).autoClose === true) group.dropdown.autoClose = 'true'
       if (this.params.attr.color) this.params.attr.style.color = this.params.attr.color
       this.params.attr = group._
       if (this.params.attr.href === true) this.params.attr.href = '#'
@@ -41,6 +42,7 @@ async function navItem () {
         this.params.attr.role = 'button'
         this.params.attr.dataBsToggle = 'dropdown'
         this.params.attr.ariaExpanded = 'false'
+        console.log(group.dropdown.autoClose, autoCloses)
         if (group.dropdown.autoClose && autoCloses.includes(group.dropdown.autoClose)) this.params.attr.dataBsAutoClose = group.dropdown.autoClose
         this.params.dropdownMenu = this.params.html
         // find icon

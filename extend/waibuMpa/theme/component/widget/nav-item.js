@@ -42,7 +42,6 @@ async function navItem () {
         this.params.attr.role = 'button'
         this.params.attr.dataBsToggle = 'dropdown'
         this.params.attr.ariaExpanded = 'false'
-        console.log(group.dropdown.autoClose, autoCloses)
         if (group.dropdown.autoClose && autoCloses.includes(group.dropdown.autoClose)) this.params.attr.dataBsAutoClose = group.dropdown.autoClose
         this.params.dropdownMenu = this.params.html
         // find icon

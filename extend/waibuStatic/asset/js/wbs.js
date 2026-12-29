@@ -221,13 +221,26 @@ class Wbs {
     return id
   }
 
+  normalizeNumber (value) {
+    let cleaned = value.replace(/[^\d.,-]/g, '')
+    const lastComma = cleaned.lastIndexOf(',')
+    const lastDot = cleaned.lastIndexOf('.')
+    if (lastComma > lastDot) {
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.')
+    } else {
+      cleaned = cleaned.replace(/,/g, '')
+    }
+    return parseFloat(cleaned)
+  }
+
   formatForSeries (input, keyName, keyValue) {
     return input.map(r => {
       const fvalue = _.get(r, '_fmt.' + keyValue)
-      const [value] = String(fvalue ?? r[keyValue]).split(' ')
+      let [value] = String(fvalue ?? r[keyValue]).split(' ')
+      value = this.normalizeNumber(value)
       return {
         name: _.get(r, '_fmt.' + keyName) ?? r[keyName],
-        value: Number(value),
+        value,
         ovalue: r[keyValue],
         fvalue
       }
